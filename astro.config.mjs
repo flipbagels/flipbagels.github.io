@@ -11,7 +11,7 @@ import rehypeKatex from 'rehype-katex';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://example.com',
+	site: 'https://lukasseier.com',
 	integrations: [
 		mdx({
 		}),
