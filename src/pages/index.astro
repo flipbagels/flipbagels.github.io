@@ -1,0 +1,79 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Lukas Seier">
+	<Header />
+	<main>
+		<div class="home-card">
+			<div class="profile-container">
+				<div class="left-column">
+					<img src="/images/lukas.jpeg" alt="Lukas Seier" class="lukas-img">
+				</div>
+				<div class="text-box">
+					<p>I am currently a PhD student at the <a href="https://www.ox.ac.uk/" target="_blank">University of Oxford</a> on the <a href="https://intelligent-earth.ox.ac.uk/home" target="_blank">Intelligent Earth CDT</a>, supervised by Prof. Jakob Foerster and Prof. Richard Bailey. My interests lie in multi-agent reinforcement learning and emergent behaviours in complex systems.</p>
+					
+					<p>Previously, I received my master's degree in physics from the University of Oxford. My master's project was supervised by Prof. Ard Louis, looking at how simplicity bias in discrete neural networks leads to good generalisation.</p>
+					
+					<p>In my spare time I enjoy playing squash, learning to play <a href="https://en.wikipedia.org/wiki/Go_(game)" target="_blank">Go</a>, and making fresh pasta. I also have a passion for skill toys and became the <a href="https://en.wikipedia.org/wiki/Begleri" target="_blank">begleri</a> world champion in 2020.</p>
+					
+				</div>
+			</div>
+		</div>
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	main {
+		max-width: 1020px;
+		margin: 0 auto;
+		padding: 2rem 1rem;
+	}
+	.home-card {
+		background-color: rgba(255, 255, 255, 0.9);
+		padding: 2.5rem;
+		border-radius: 12px;
+		box-shadow: var(--box-shadow);
+	}
+	.profile-container {
+		display: flex;
+		gap: 3rem;
+		align-items: flex-start;
+	}
+	/* THIS IS THE FIX: Prevents the text from crushing the image */
+	.left-column {
+		flex: 0 0 300px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+	
+	@media (max-width: 720px) {
+		.profile-container {
+			flex-direction: column;
+			align-items: center;
+		}
+		.left-column {
+			flex: 1 1 auto;
+		}
+	}
+
+	.lukas-img {
+		width: 100%;
+		max-width: 300px;
+		border-radius: 12px;
+		box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+	}
+	.social-links a {
+		color: black;
+		text-decoration: none;
+	}
+	h1 {
+		font-family: 'Raleway', sans-serif;
+		margin-bottom: 1rem;
+		margin-top: 0;
+	}
+</style>

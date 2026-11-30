@@ -1,0 +1,38 @@
+# Astro build output and generated types
+/dist/
+/.astro/
+
+# Installed dependencies
+/node_modules/
+
+# Local caches and test output
+/.cache/
+/coverage/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local environment files; keep shareable examples
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Editor settings and temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Accidental video copy with a TypeScript filename (not site source)
+/public/blog/opinimarl/content.config.ts

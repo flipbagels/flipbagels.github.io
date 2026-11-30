@@ -1,0 +1,35 @@
+---
+const today = new Date();
+---
+
+<footer>
+	&copy; {today.getFullYear()} Lukas Seier. All rights reserved.
+	<div class="social-links">
+		<a href="https://github.com/flipbagels" target="_blank" class="fa fa-github" aria-label="GitHub"></a>
+		<a href="https://www.linkedin.com/in/lukasseier/" target="_blank" class="fa fa-linkedin" aria-label="LinkedIn"></a>
+		<a href="mailto:lukas.seier@wadham.ox.ac.uk" class="fa fa-envelope" aria-label="Email"></a>
+	</div>
+</footer>
+<style>
+	footer {
+		padding: 2em 1em 6em 1em;
+		background: linear-gradient(var(--gray-gradient)) no-repeat;
+		color: rgb(var(--gray));
+		text-align: center;
+		font-size: 0.8em;
+	}
+	.social-links {
+		display: flex;
+		justify-content: center;
+		gap: 1em;
+		margin-top: 1em;
+	}
+	.social-links a {
+		text-decoration: none;
+		color: rgb(var(--gray));
+		font-size: 1.5em;
+	}
+	.social-links a:hover {
+		color: rgb(11, 158, 171);
+	}
+</style>

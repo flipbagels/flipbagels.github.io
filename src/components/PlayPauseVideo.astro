@@ -1,0 +1,107 @@
+---
+// src/components/PlayPauseVideo.astro
+interface Props {
+  src: string;
+  alt?: string;
+  width?: string; // Add this prop
+}
+
+// Default width is '100%' if none is provided
+const { src, alt = "Animation", width = "100%" } = Astro.props;
+---
+
+<!-- Pass the width prop into the style attribute here -->
+<play-pause-video class="video-container" style={`width: ${width};`}>
+  <video src={src} aria-label={alt} loop muted playsinline></video>
+  
+  <button class="play-pause-btn" aria-label="Toggle Play">
+    <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M8 5v14l11-7z" />
+    </svg>
+    <svg class="pause-icon hidden" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+    </svg>
+  </button>
+</play-pause-video>
+
+<style>
+  .video-container {
+    position: relative;
+    display: block;
+    /* Remove the hardcoded max-width: 800px; so it respects your 40% */
+    margin: 2rem auto;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+  }
+  
+  video {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  
+  /* Positions the button in the top right */
+  .play-pause-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(255, 255, 255, 0.85);
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transition: background 0.2s, transform 0.1s;
+    z-index: 10;
+  }
+  
+  .play-pause-btn:hover {
+    background: rgba(255, 255, 255, 1);
+    transform: scale(1.05);
+  }
+  
+  .play-icon, .pause-icon {
+    width: 24px;
+    height: 24px;
+    color: #1f2937;
+  }
+  
+  .hidden {
+    display: none;
+  }
+</style>
+
+<script>
+  // We use a custom Web Component so the JavaScript scopes nicely
+  // if you put multiple videos on the same page.
+  class PlayPauseVideo extends HTMLElement {
+    constructor() {
+      super();
+      const video = this.querySelector('video');
+      const btn = this.querySelector('button');
+      const playIcon = this.querySelector('.play-icon');
+      const pauseIcon = this.querySelector('.pause-icon');
+
+      if (!video || !btn || !playIcon || !pauseIcon) return;
+
+      btn.addEventListener('click', () => {
+        if (video.paused) {
+          video.play();
+          playIcon.classList.add('hidden');
+          pauseIcon.classList.remove('hidden');
+        } else {
+          video.pause();
+          pauseIcon.classList.add('hidden');
+          playIcon.classList.remove('hidden');
+        }
+      });
+    }
+  }
+  customElements.define('play-pause-video', PlayPauseVideo);
+</script>

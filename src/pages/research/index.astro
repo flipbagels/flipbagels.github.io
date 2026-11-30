@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+// Fetch the collection and sort by date (newest first)
+const publications = (await getCollection('research')).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<Layout title="Research">
+    <Header />
+    <main>
+        <div class="research-container">
+            <h1>Publications</h1>
+            {
+                publications.map((publication) => (
+                    <div class="publication">
+                        <div class="publication-title">
+                            <a href={publication.data.url} target="_blank">{publication.data.title}</a>
+                        </div>
+                        <div class="publication-details">
+                            <p class="authors">{publication.data.authors.join(', ')}</p>
+                            <p class="journal">{publication.data.publication}</p>
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </main>
+    <Footer />
+</Layout>
+
+<style>
+    .research-container {
+        width: 800px;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+    .publication {
+        margin-bottom: 2rem; /* Overall spacing between individual paper entries */
+    }
+    .publication-title a {
+        font-size: 1.1em;
+        font-weight: 500;
+        text-decoration: none;
+        color: black;
+        display: block;
+        margin-bottom: 0.1rem; /* Tighter: pulls title closer to authors */
+    }
+    .publication-title a:hover {
+        color: var(--accent-dark);
+    }
+    .publication-details {
+        font-size: 0.95em;
+        color: rgb(var(--gray));
+    }
+    .authors {
+        font-style: italic;
+        margin: 0; /* Tighter: removes space between authors and journal */
+    }
+    .journal {
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        font-size: 0.85em;
+        margin-top: 0.1rem; /* Tighter: pulls journal closer to authors */
+    }
+</style>

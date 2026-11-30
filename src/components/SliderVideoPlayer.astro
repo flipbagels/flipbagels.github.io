@@ -1,0 +1,342 @@
+---
+// src/components/SliderVideoPlayer.astro
+interface VideoItem {
+  src: string;
+  label: string;
+}
+
+interface Props {
+  videos: VideoItem[];
+  width?: string;
+  alt?: string;
+  aspectRatio?: string; 
+}
+
+const { 
+  videos, 
+  width = "100%", 
+  alt = "Interactive video slider",
+  aspectRatio = "2 / 1" 
+} = Astro.props;
+
+const serializedVideos = JSON.stringify(videos);
+---
+
+<slider-video-player class="video-container" style={`width: ${width};`} data-videos={serializedVideos}>
+  
+  <!-- Left Side: Video Player -->
+  <div class="video-wrapper">
+    <video 
+      src={videos[0].src} 
+      aria-label={alt} 
+      style={`aspect-ratio: ${aspectRatio};`} 
+      loop 
+      muted 
+      playsinline
+    ></video>
+  </div>
+  
+  <!-- Right Side: Sidebar Controls -->
+  <div class="sidebar-section">
+    <!-- Play/Pause Button -->
+    <button class="play-pause-btn" aria-label="Toggle Play">
+      <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8 5v14l11-7z" />
+      </svg>
+      <svg class="pause-icon hidden" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+      </svg>
+    </button>
+
+    <!-- Vertical Slider -->
+    <div class="slider-wrapper">
+      <output class="slider-tooltip">{videos[0].label}</output>
+      
+      <input 
+        type="range" 
+        class="video-slider" 
+        min="0" 
+        max={videos.length - 1} 
+        step="1" 
+        value="0" 
+        orient="vertical" 
+        list="slider-notches"
+      />
+      <datalist id="slider-notches">
+        {videos.map((_, i) => <option value={i}></option>)}
+      </datalist>
+    </div>
+  </div>
+
+</slider-video-player>
+
+<style>
+  .video-container {
+    display: flex;
+    flex-direction: row;
+    margin: 2rem auto;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    box-sizing: border-box;
+  }
+  
+  .video-wrapper {
+    flex: 1;
+    display: flex;          
+    background-color: #ffffff;
+    /* Move background settings to the wrapper for the anti-flicker trick */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  video {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    /* Add a quick fade to smooth out the swap */
+    transition: opacity 0.15s ease-in-out;
+  }
+
+  .sidebar-section {
+    width: 100px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 0 24px 0;
+    gap: 24px;
+    box-sizing: border-box;
+  }
+
+  .play-pause-btn {
+    position: relative;
+    left: 14px; 
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: background 0.2s, transform 0.1s;
+    flex-shrink: 0;
+  }
+  
+  .play-pause-btn:hover {
+    background: #f9fafb;
+    transform: scale(1.05);
+  }
+  
+  .play-icon, .pause-icon {
+    width: 20px;
+    height: 20px;
+    color: #1f2937;
+  }
+
+  .slider-wrapper {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    transform: translateX(14px);
+  }
+
+  .video-slider {
+    -webkit-appearance: slider-vertical;
+    appearance: slider-vertical;
+    width: 16px;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+    outline: none;
+    border: none;
+    
+    background: linear-gradient(to top, #000000 var(--fill, 0%), #d1d5db var(--fill, 0%));
+    background-size: 4px 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .video-slider::-webkit-slider-runnable-track {
+    background: transparent;
+    border: none;
+  }
+  .video-slider::-moz-range-track {
+    background: transparent;
+    border: none;
+  }
+  .video-slider::-moz-range-progress {
+    background: transparent;
+  }
+
+  .video-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #000000;
+    border-radius: 50%;
+    border: none;
+    box-shadow: none;
+  }
+
+  .video-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: #000000;
+    border-radius: 50%;
+    border: none;
+    box-shadow: none;
+  }
+
+  .slider-tooltip {
+    position: absolute;
+    right: calc(50% + 14px); 
+    bottom: 0;              
+    transform: translateY(50%);
+    background: transparent;
+    color: #1f2937; 
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;        
+    font-weight: 600;
+    font-family: system-ui, sans-serif;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: bottom 0.1s ease-out, background 0.15s, color 0.15s, box-shadow 0.15s;
+    z-index: 20;
+  }
+
+  .slider-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    transform: translateY(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent transparent #1f2937; 
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .slider-tooltip.show-bubble {
+    background: #1f2937;
+    color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  
+  .slider-tooltip.show-bubble::after {
+    opacity: 1;
+  }
+
+  .hidden {
+    display: none;
+  }
+</style>
+
+<script>
+  if (typeof window !== 'undefined' && typeof customElements !== 'undefined') {
+    class SliderVideoPlayer extends HTMLElement {
+      constructor() {
+        super();
+        
+        const video = this.querySelector('video');
+        const wrapper = this.querySelector('.video-wrapper');
+        const slider = this.querySelector('.video-slider');
+        const tooltip = this.querySelector('.slider-tooltip');
+        const btn = this.querySelector('.play-pause-btn');
+        const playIcon = this.querySelector('.play-icon');
+        const pauseIcon = this.querySelector('.pause-icon');
+        
+        if (!video || !wrapper || !slider || !tooltip || !btn || !playIcon || !pauseIcon) return;
+
+        const videos = JSON.parse(this.dataset.videos || "[]");
+
+        const updateTooltipPosition = () => {
+          const index = parseInt(slider.value);
+          tooltip.textContent = videos[index].label;
+
+          const max = videos.length - 1;
+          const percent = (index / max) * 100;
+          
+          tooltip.style.bottom = `calc(${percent}% + ${8 - (percent * 0.16)}px)`;
+          slider.style.setProperty('--fill', `${percent}%`);
+        };
+
+        updateTooltipPosition();
+
+        const showBubble = () => tooltip.classList.add('show-bubble');
+        const hideBubble = () => tooltip.classList.remove('show-bubble');
+        
+        slider.addEventListener('mousedown', showBubble);
+        slider.addEventListener('touchstart', showBubble);
+        window.addEventListener('mouseup', hideBubble);
+        window.addEventListener('touchend', hideBubble);
+
+        slider.addEventListener('input', (e) => {
+          updateTooltipPosition();
+
+          const index = parseInt(e.target.value);
+          const newSrc = videos[index].src;
+
+          if (video.getAttribute('src') !== newSrc) {
+            
+            // --- UPDATED ANTI-FLASH LOGIC ---
+            if (video.videoWidth > 0) {
+              const canvas = document.createElement('canvas');
+              canvas.width = video.videoWidth;
+              canvas.height = video.videoHeight;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+              
+              // 1. Draw the freeze-frame to the wrapper behind the video
+              wrapper.style.backgroundImage = `url(${canvas.toDataURL()})`;
+            }
+
+            // 2. Hide the video element immediately while it buffers the new source
+            video.style.opacity = '0';
+            
+            video.src = newSrc;
+            video.load();
+            video.play();
+            
+            playIcon.classList.add('hidden');
+            pauseIcon.classList.remove('hidden');
+
+            // 3. Wait for the new video to finish buffering its first frame
+            const onReady = () => {
+              // Fade the video back in over the frozen canvas
+              video.style.opacity = '1';
+              video.removeEventListener('loadeddata', onReady);
+            };
+            
+            video.addEventListener('loadeddata', onReady);
+          }
+        });
+
+        btn.addEventListener('click', () => {
+          if (video.paused) {
+            video.play();
+            playIcon.classList.add('hidden');
+            pauseIcon.classList.remove('hidden');
+          } else {
+            video.pause();
+            pauseIcon.classList.add('hidden');
+            playIcon.classList.remove('hidden');
+          }
+        });
+      }
+    }
+
+    if (!customElements.get('slider-video-player')) {
+      customElements.define('slider-video-player', SliderVideoPlayer);
+    }
+  }
+</script>
